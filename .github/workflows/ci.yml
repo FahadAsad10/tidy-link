@@ -28,6 +28,10 @@ jobs:
         run: npm run e2e
       - name: Build Web Store zip
         run: npm run build
+      - name: Lint the Firefox build with Mozilla's add-on linter
+        run: |
+          mkdir -p /tmp/ff && unzip -q dist/tidy-link-firefox-*.zip -d /tmp/ff
+          npx -y web-ext@8 lint --source-dir /tmp/ff --warnings-as-errors=false
       - uses: actions/upload-artifact@v4
         with:
           name: tidy-link-zip
