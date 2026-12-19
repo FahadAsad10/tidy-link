@@ -28,9 +28,29 @@ async function ensureOffscreen() {
 }
 
 async function writeClipboard(payload) {
+  // Firefox: the background is an event page with a DOM, so it can write directly.
+  if (!chrome.offscreen) return writeClipboardDirect(payload);
   await ensureOffscreen();
   const ok = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'copy', ...payload });
   return ok === true;
+}
+
+async function writeClipboardDirect({ text, html }) {
+  try {
+    if (html && globalThis.ClipboardItem) {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          'text/plain': new Blob([text], { type: 'text/plain' }),
+          'text/html': new Blob([html], { type: 'text/html' }),
+        }),
+      ]);
+    } else {
+      await navigator.clipboard.writeText(text);
+    }
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function flashBadge(tabId, ok) {

@@ -51,7 +51,8 @@ Tidy Link runs entirely in your browser. It makes **no network requests**, has n
 
 ## Install
 
-- **Chrome Web Store**: coming soon
+- **Microsoft Edge Add-ons** and **Firefox Add-ons**: submitted, links coming soon
+- **Chrome Web Store**: later
 - **From source**: download the zip from [Releases](https://github.com/FahadAsad10/tidy-link/releases) (or run `npm run build`), unzip it, open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked* and pick the folder.
 
 ## How it's built
@@ -78,6 +79,7 @@ A few decisions worth noting:
 - **One module, three places.** The cleaner is a dependency-free ES module, imported by the popup, the options page and the service worker, and tested directly in Node.
 - **Clipboard from a service worker.** MV3 workers can't touch the clipboard, so shortcut and menu copies go through an offscreen document. It uses a `copy` event rather than `navigator.clipboard`, because an offscreen page never has focus, and that also lets rich links put both `text/html` and `text/plain` on the clipboard.
 - **Minimal permissions.** No `tabs` and no host permissions, so Chrome shows no "read your browsing history" warning. Link text for right-clicked links is read with `scripting` under the one-tab `activeTab` grant that the menu click gives.
+- **One codebase, three stores.** Chrome and Edge take the same zip. For Firefox, the build rewrites the manifest (background page instead of service worker, `gecko` id, no data collection declared) and the worker writes the clipboard directly, since Firefox has no offscreen API and doesn't need one.
 - **Settings writes are debounced**, because `chrome.storage.sync` allows about 120 writes a minute.
 
 ## Develop
@@ -86,7 +88,7 @@ A few decisions worth noting:
 npm ci
 npm test          # unit tests
 npm run e2e       # end-to-end, needs: npx playwright install chromium
-npm run build     # dist/tidy-link-<version>.zip
+npm run build     # dist/tidy-link-<version>.zip (Chrome + Edge) and dist/tidy-link-firefox-<version>.zip
 npm run assets    # store screenshots and promo tiles
 ```
 
