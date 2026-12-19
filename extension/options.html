@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tidy Link settings</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="options">
+  <div class="wrap">
+    <header class="top">
+      <img src="icons/icon48.png" alt="" width="36" height="36">
+      <h1>Tidy Link settings</h1>
+    </header>
+
+    <section>
+      <h2>Default format</h2>
+      <p class="help">Used by the keyboard shortcut <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> and by <kbd>Enter</kbd> in the popup.</p>
+      <div id="formats" class="radio-grid"></div>
+    </section>
+
+    <section>
+      <h2>Custom format</h2>
+      <p class="help">Placeholders: <code>{title}</code> <code>{url}</code> <code>{domain}</code> <code>{date}</code>. Press Enter for a new line.</p>
+      <textarea id="customTemplate" rows="3" spellcheck="false"></textarea>
+      <p class="help">Preview</p>
+      <pre id="preview"></pre>
+    </section>
+
+    <section>
+      <h2>Cleaning</h2>
+      <label class="check"><input type="checkbox" id="unwrapRedirects"> Unwrap redirect links (Google, Facebook, LinkedIn, YouTube, Reddit)</label>
+      <label class="check"><input type="checkbox" id="shortenAmazon"> Shorten Amazon product links to <code>/dp/ID</code></label>
+      <label class="check"><input type="checkbox" id="stripTextFragment"> Remove "scroll to text" highlights (<code>#:~:text=</code>)</label>
+      <p class="help">Extra parameters to remove, separated by commas or spaces:</p>
+      <input type="text" id="extraParams" placeholder="e.g. ref, source, aff_id" spellcheck="false">
+    </section>
+
+    <section>
+      <h2>Try it</h2>
+      <input type="text" id="tryInput" spellcheck="false" placeholder="Paste any link">
+      <pre id="tryOutput"></pre>
+    </section>
+
+    <section>
+      <h2>Shortcuts and privacy</h2>
+      <p class="help">Change the keyboard shortcuts at <code>chrome://extensions/shortcuts</code>.</p>
+      <p class="help">Tidy Link works entirely on your computer. It makes no network requests, has no analytics and never sees your browsing history. It only reads the current tab's address and title when you click its button, press its shortcut or use its right-click menu.</p>
+      <p class="help" id="stats"></p>
+    </section>
+
+    <p id="saved" class="saved" role="status"></p>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

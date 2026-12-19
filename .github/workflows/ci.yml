@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests
+        run: npm test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end test (loads the real extension)
+        run: npm run e2e
+      - name: Build Web Store zip
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tidy-link-zip
+          path: dist/*.zip
+      - name: Attach zip to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "Tidy Link $GITHUB_REF_NAME" --notes "Upload this zip to the Chrome Web Store, or load it unpacked from chrome://extensions." || gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
