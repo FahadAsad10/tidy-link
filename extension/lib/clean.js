@@ -127,6 +127,13 @@ export function cleanUrl(input, settings = {}) {
     if (m) {
       if (url.pathname !== `/dp/${m[1]}`) removed.push('product path');
       url.pathname = `/dp/${m[1]}`;
+      // On a product page only the variant and seller choices change what you see.
+      for (const name of [...new Set(url.searchParams.keys())]) {
+        if (!['th', 'psc', 'smid'].includes(name.toLowerCase())) {
+          url.searchParams.delete(name);
+          removed.push(name);
+        }
+      }
     } else if (/\/ref=[^/]*$/.test(url.pathname)) {
       url.pathname = url.pathname.replace(/\/ref=[^/]*$/, '');
       removed.push('ref');

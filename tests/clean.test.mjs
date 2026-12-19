@@ -39,7 +39,9 @@ test('site-specific: "s" survives on sites other than X/Twitter', () => {
 
 test('Amazon product links shrink to /dp/ASIN', () => {
   const r = cleanUrl('https://www.amazon.it/Some-Long-Product-Name/dp/B0ABCDEF12/ref=sr_1_3?crid=X&keywords=mouse&qid=1&sr=8-3');
-  assert.equal(r.url, 'https://www.amazon.it/dp/B0ABCDEF12?keywords=mouse');
+  assert.equal(r.url, 'https://www.amazon.it/dp/B0ABCDEF12');
+  // Variant selection survives.
+  assert.equal(cleanUrl('https://www.amazon.com/x/dp/B0ABCDEF12?th=1&keywords=a').url, 'https://www.amazon.com/dp/B0ABCDEF12?th=1');
 });
 
 test('Amazon shortening can be turned off', () => {
