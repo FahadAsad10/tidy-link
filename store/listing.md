@@ -55,7 +55,7 @@ PRIVATE
 - Small promo tile (440x280): `store/promo-small-440x280.png`
 - Marquee promo tile (1400x560, optional): `store/promo-marquee-1400x560.png`
 
-**Homepage URL**: https://fahadasad10.github.io/tidy-link/
+**Homepage URL**: https://github.com/FahadAsad10/tidy-link (or https://fahadasad10.github.io/tidy-link/ once that page is live)
 **Support URL**: https://github.com/FahadAsad10/tidy-link/issues
 
 ## Privacy practices tab
@@ -105,7 +105,8 @@ Then tick all three certifications:
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL**: https://fahadasad10.github.io/tidy-link/privacy.html
+**Privacy policy URL**: https://github.com/FahadAsad10/tidy-link/blob/main/PRIVACY.md
+(Same text is also at https://fahadasad10.github.io/tidy-link/privacy.html once the portfolio site update is merged.)
 
 ## Distribution tab
 
