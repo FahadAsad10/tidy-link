@@ -90,7 +90,7 @@ npm run build     # dist/tidy-link-<version>.zip
 npm run assets    # store screenshots and promo tiles
 ```
 
-Release: bump `version` in `extension/manifest.json` and `package.json`, then push a `v*` tag. CI tests, builds and attaches the zip to a GitHub release.
+Release: bump `version` in `extension/manifest.json` and `package.json`, then publish a GitHub release with a `v*` tag. CI tests, builds and attaches the Web Store zip to the release.
 
 ## License
 
