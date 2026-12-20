@@ -3,9 +3,6 @@
 **A Chrome extension that strips tracking junk from links and copies them the way you'll paste them: Markdown, rich titled link, HTML or your own template.**
 
 [![CI](https://github.com/FahadAsad10/tidy-link/actions/workflows/ci.yml/badge.svg)](https://github.com/FahadAsad10/tidy-link/actions/workflows/ci.yml)
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-0f9d76)
-![No network requests](https://img.shields.io/badge/network%20requests-none-0f9d76)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 ![Tidy Link popup: a link with four tracking parameters removed, copied as Markdown](store/screenshots/1-clean-and-copy.png)
 

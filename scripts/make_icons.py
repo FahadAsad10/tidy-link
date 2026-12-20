@@ -1,26 +1,15 @@
 """Draw the Tidy Link icon at 512px and export the sizes Chrome needs."""
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parent.parent / "extension" / "icons"
 S = 512
 
 
-def gradient(size, top, bottom):
-    img = Image.new("RGB", (size, size), top)
-    px = img.load()
-    for y in range(size):
-        t = y / (size - 1)
-        c = tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3))
-        for x in range(size):
-            px[x, y] = c
-    return img
-
-
 def draw_icon(size=S):
-    bg = gradient(size, (22, 196, 145), (8, 120, 98)).convert("RGBA")
+    bg = Image.new("RGBA", (size, size), (236, 106, 60, 255))
     mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=int(size * 0.23), fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=int(size * 0.12), fill=255)
     icon = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     icon.paste(bg, (0, 0), mask)
 
@@ -34,17 +23,10 @@ def draw_icon(size=S):
     top = [cx - lw // 2, size // 2 - lh + gap // 2 - int(size * 0.02), cx + lw // 2, size // 2 + gap // 2 - int(size * 0.02)]
     bot = [cx - lw // 2, size // 2 - gap // 2 + int(size * 0.02), cx + lw // 2, size // 2 + lh - gap // 2 + int(size * 0.02)]
     for box in (top, bot):
-        d.rounded_rectangle(box, radius=lw // 2, outline=(255, 255, 255, 255), width=w)
+        d.rounded_rectangle(box, radius=lw // 2, outline=(251, 246, 236, 255), width=w)
     layer = layer.rotate(-45, resample=Image.BICUBIC, center=(cx, size // 2))
     icon.alpha_composite(layer)
 
-    # Sparkle (the "tidy" part), top right.
-    sp = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ds = ImageDraw.Draw(sp)
-    sx, sy, r = int(size * 0.76), int(size * 0.24), int(size * 0.10)
-    k = r * 0.22
-    ds.polygon([(sx, sy - r), (sx + k, sy - k), (sx + r, sy), (sx + k, sy + k), (sx, sy + r), (sx - k, sy + k), (sx - r, sy), (sx - k, sy - k)], fill=(255, 236, 140, 255))
-    icon.alpha_composite(sp)
     return icon
 
 

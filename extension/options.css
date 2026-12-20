@@ -1,21 +1,21 @@
 body.options { width: auto; font-size: 14px; background: var(--panel); }
 .wrap { max-width: 640px; margin: 0 auto; padding: 24px 20px 60px; }
 .options .top { padding: 0 0 12px; }
-.options .top h1 { font-size: 20px; }
-section { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
-h2 { font-size: 14px; margin: 0 0 6px; }
+.options .top h1 { font: 600 24px/1.2 "Newsreader", "Iowan Old Style", Georgia, serif; }
+section { background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 16px 18px; margin-bottom: 14px; }
+h2 { font: 600 16px/1.3 "Newsreader", "Iowan Old Style", Georgia, serif; margin: 0 0 6px; }
 .help { color: var(--muted); margin: 4px 0 8px; font-size: 13px; }
 code { font: 12px ui-monospace, Menlo, Consolas, monospace; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
 .radio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.radio-grid label { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; cursor: pointer; }
+.radio-grid label { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; cursor: pointer; }
 .radio-grid label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .radio-grid small { display: block; color: var(--muted); }
 textarea, .options input[type="text"] {
-  width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line);
+  width: 100%; padding: 8px 10px; border-radius: 3px; border: 1px solid var(--line);
   background: var(--panel); color: var(--text); font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; resize: vertical;
 }
-pre { white-space: pre-wrap; word-break: break-all; background: var(--panel); border-radius: 8px; padding: 8px 10px; margin: 0; font-size: 12.5px; min-height: 1.4em; }
+pre { white-space: pre-wrap; word-break: break-all; background: var(--panel); border-radius: 3px; padding: 8px 10px; margin: 0; font-size: 12.5px; min-height: 1.4em; }
 #tryOutput { margin-top: 8px; }
 .check { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
-.saved { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 6px 14px; border-radius: 99px; font-size: 13px; opacity: 0; transition: opacity .2s; }
+.saved { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 6px 14px; border-radius: 3px; font-size: 13px; opacity: 0; transition: opacity .2s; }
 .saved.show { opacity: 1; }

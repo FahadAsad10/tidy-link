@@ -38,26 +38,26 @@ async function popupShot(ctx, id, { dark = false, copied = null, original = DIRT
 
 const BASE_CSS = `
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1280px; height: 800px; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: radial-gradient(1200px 700px at 85% 20%, #1d5c4b 0%, #0e1f1b 55%, #0a1311 100%); color: #eef3f1; }
+  body { width: 1280px; height: 800px; overflow: hidden; font-family: "Public Sans", Arial, sans-serif;
+    background: #15120f; color: #f2eadd; }
   .copy { position: absolute; left: 80px; top: 120px; width: 560px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; color: #9fe3cd; margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; color: #e3b34c; margin-bottom: 28px; }
   .brand img { width: 40px; height: 40px; }
-  h1 { font-size: 50px; line-height: 1.08; letter-spacing: -1px; font-weight: 800; }
-  h1 em { font-style: normal; color: #4fe0b0; }
-  p.lead { font-size: 21px; line-height: 1.5; color: #b8c9c3; margin-top: 22px; }
-  .popup { position: absolute; right: 90px; top: 60px; border-radius: 14px; overflow: hidden;
+  h1 { font-family: "Newsreader", Georgia, serif; font-size: 54px; line-height: 1.08; letter-spacing: -0.5px; font-weight: 600; }
+  h1 em { font-style: italic; color: #ec6a3c; }
+  p.lead { font-size: 21px; line-height: 1.5; color: #b3a692; margin-top: 22px; }
+  .popup { position: absolute; right: 90px; top: 60px; border-radius: 4px; overflow: hidden;
     box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
   .popup img { display: block; width: 400px; }
-  .url { font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 14px 16px; border-radius: 10px; word-break: break-all; }
-  .bad { background: rgba(209,67,67,.12); border: 1px solid rgba(209,67,67,.35); color: #f3c2c2; }
-  .bad b { color: #ff8f8f; font-weight: 600; }
-  .good { background: rgba(79,224,176,.12); border: 1px solid rgba(79,224,176,.4); color: #c9f5e6; }
-  .tag { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #8aa39a; margin: 22px 0 8px; font-weight: 700; }
+  .url { font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 14px 16px; border-radius: 4px; word-break: break-all; }
+  .bad { background: rgba(224,122,106,.12); border: 1px solid rgba(224,122,106,.35); color: #efc9bf; }
+  .bad b { color: #e07a6a; font-weight: 600; }
+  .good { background: rgba(236,106,60,.12); border: 1px solid rgba(236,106,60,.4); color: #f6d9c9; }
+  .tag { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #857a69; margin: 22px 0 8px; font-weight: 700; }
 `;
 
 function page(html, css = '') {
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}${css}</style></head><body>${html}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,500&family=Public+Sans:wght@400;600;700&display=swap"><style>${BASE_CSS}${css}</style></head><body>${html}</body></html>`;
 }
 
 function highlight(url) {
@@ -66,8 +66,8 @@ function highlight(url) {
 
 async function render(browser, html, file, size = { width: 1280, height: 800 }) {
   const p = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
-  await p.setContent(html);
-  await p.waitForTimeout(150);
+  await p.setContent(html, { waitUntil: 'networkidle' });
+  await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: file, type: 'png' });
   await p.close();
   console.log('wrote', path.relative(ROOT, file));
@@ -143,8 +143,8 @@ async function render(browser, html, file, size = { width: 1280, height: 800 }) 
       </div>
     </div>`, `
     .copy { width: 470px; top: 150px; }
-    .article { position: absolute; right: 60px; top: 90px; width: 640px; height: 620px; background: #fbfbfa; color: #222; border-radius: 12px; overflow: visible; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
-    .bar { height: 44px; background: #e9ecee; border-radius: 12px 12px 0 0; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+    .article { position: absolute; right: 60px; top: 90px; width: 640px; height: 620px; background: #fbfbfa; color: #222; border-radius: 4px; overflow: visible; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+    .bar { height: 44px; background: #e9ecee; border-radius: 4px 12px 0 0; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
     .bar span { width: 12px; height: 12px; border-radius: 50%; background: #c9ced2; }
     .addr { margin-left: 12px; flex: 1; background: #fff; border-radius: 99px; padding: 6px 14px; font-size: 13px; color: #555; }
     .body { padding: 34px 40px; position: relative; }
@@ -157,7 +157,7 @@ async function render(browser, html, file, size = { width: 1280, height: 800 }) 
     .menu img { width: 16px; height: 16px; }
     .menu span { margin-left: auto; color: #777; }
     .menu hr { border: 0; border-top: 1px solid #e5e5e5; margin: 5px 0; }
-    .menu .on { background: #e7f6f0; }
+    .menu .on { background: #fbe6db; }
     .sub { position: absolute; left: 262px; top: 118px; width: 180px; background: #fff; border-radius: 8px; padding: 6px 0; box-shadow: 0 10px 30px rgba(0,0,0,.25), 0 0 0 1px rgba(0,0,0,.08); display: block !important; }
     .sub div { padding: 7px 16px; }
   `), path.join(SHOTS, '3-right-click-and-shortcut.png'));
@@ -171,7 +171,7 @@ async function render(browser, html, file, size = { width: 1280, height: 800 }) 
     </div>
     <div class="shot"><img src="${b64(optPng)}"></div>`, `
     .copy { width: 480px; top: 170px; }
-    .shot { position: absolute; right: 70px; top: 50px; width: 600px; height: 700px; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+    .shot { position: absolute; right: 70px; top: 50px; width: 600px; height: 700px; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
     .shot img { width: 600px; display: block; }
   `), path.join(SHOTS, '4-settings.png'));
 
@@ -191,19 +191,19 @@ async function render(browser, html, file, size = { width: 1280, height: 800 }) 
     .big { width: 120px; height: 120px; }
     .center h1 { margin: 22px 0 46px; font-size: 54px; }
     .grid { display: grid; grid-template-columns: repeat(4, 250px); gap: 22px; justify-content: center; }
-    .grid div { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 26px 20px; text-align: left; }
-    .grid b { display: block; font-size: 20px; color: #4fe0b0; margin-bottom: 8px; }
-    .grid span { font-size: 16px; line-height: 1.5; color: #b8c9c3; }
+    .grid div { background: #1d1915; border: 1px solid #3a3229; border-radius: 4px; padding: 26px 20px; text-align: left; }
+    .grid b { display: block; font-size: 20px; color: #ec6a3c; margin-bottom: 8px; }
+    .grid span { font-size: 16px; line-height: 1.5; color: #b3a692; }
   `), path.join(SHOTS, '5-privacy.png'));
 
   // Small promo tile 440x280 and marquee 1400x560.
   await render(browser, page(`
-    <div class="tile"><img src="${ICON}"><div><b>Tidy Link</b><span>Clean links.<br>Copy them right.</span></div></div>`, `
+    <div class="tile"><img src="${ICON}"><div><b>Tidy Link</b><span>Cleans links<br>before you paste them.</span></div></div>`, `
     body { width: 440px; height: 280px; }
     .tile { display: flex; align-items: center; gap: 22px; height: 100%; padding: 0 34px; }
     .tile img { width: 120px; height: 120px; }
-    .tile b { display: block; font-size: 36px; font-weight: 800; letter-spacing: -.5px; }
-    .tile span { display: block; font-size: 21px; color: #9fe3cd; margin-top: 6px; line-height: 1.3; }
+    .tile b { display: block; font-family: "Newsreader", Georgia, serif; font-size: 36px; font-weight: 600; letter-spacing: -.5px; }
+    .tile span { display: block; font-size: 21px; color: #e3b34c; margin-top: 6px; line-height: 1.3; }
   `), path.join(OUT, 'promo-small-440x280.png'), { width: 440, height: 280 });
 
   await render(browser, page(`
@@ -211,8 +211,8 @@ async function render(browser, html, file, size = { width: 1280, height: 800 }) 
     body { width: 1400px; height: 560px; }
     .m { display: flex; align-items: center; gap: 48px; height: 100%; padding: 0 120px; }
     .m img { width: 220px; height: 220px; }
-    .m b { display: block; font-size: 78px; font-weight: 800; letter-spacing: -1.5px; }
-    .m span { display: block; font-size: 28px; color: #b8c9c3; margin-top: 14px; line-height: 1.4; }
+    .m b { display: block; font-family: "Newsreader", Georgia, serif; font-size: 78px; font-weight: 600; letter-spacing: -1.5px; }
+    .m span { display: block; font-size: 28px; color: #b3a692; margin-top: 14px; line-height: 1.4; }
   `), path.join(OUT, 'promo-marquee-1400x560.png'), { width: 1400, height: 560 });
 
   // Store icon copy.
